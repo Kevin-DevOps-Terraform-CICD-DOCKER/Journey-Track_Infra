@@ -32,9 +32,9 @@ services:
         networks:
             - mongo_network
         
-    volumes:
-        mongodb_data:
+volumes:
+    mongodb_data:
     
-    networks:
-        mongo_network:
-            driver: bridge
+networks:
+    mongo_network:
+        driver: bridge
