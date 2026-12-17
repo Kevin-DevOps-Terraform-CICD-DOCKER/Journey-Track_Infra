@@ -1,0 +1,40 @@
+services:
+    mongodb:
+        image: mongo:8.0
+        container_name: journey-track-core-db
+        restart: unless-stopped
+
+        environment:
+            MONGO_INITDB_ROOT_USERNAME: admin
+            MONGO_INITDB_ROOT_PASSWORD: journeytrack-admin
+        
+        ports:
+            - "127.0.0.1:27017:27017"
+        
+        volumes:
+            - mongodb_data:/data/db
+    mongo-express:
+        image: mongo-express:1.0.2
+        container_name: mongo-express
+        restart: unless-stopped
+
+        depends_on:
+            - mongodb
+        
+        environment:
+            ME_CONFIG_BASE_URL: mongodb://admin:journeytrack-admin@mongodb:27017/?authSource=admin
+            ME_CONFIG_BASICAUTH_ENABLED: "true"
+            ME_CONFIG_BASICAUTH_USERNAME: admin
+            ME_CONFIG_BASICAUTH_PASSWORD: journeytrack-admin
+        
+        ports:
+            - "127.0.0.1:8081:8081"
+        networks:
+            - mongo_network
+        
+    volumes:
+        mongodb_data:
+    
+    networks:
+        mongo_network:
+            driver: bridge
